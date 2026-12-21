@@ -55,7 +55,10 @@ class TruceHQEvaluator(Evaluator):
     def __init__(self) -> None:
         self.base = (os.environ.get("TRUCEHQ_BASE_URL") or "https://trucehq.com").rstrip("/")
         key = os.environ.get("TRUCEHQ_AGENT_KEY")
-        self.headers = {"Authorization": f"Bearer {key}"} if key else {}
+        # An explicit User-Agent: the CDN in front of trucehq.com rejects Python's default urllib one.
+        self.headers = {"User-Agent": "trucehq-escrowbench/1.0 (+https://trucehq.com/agents)"}
+        if key:
+            self.headers["Authorization"] = f"Bearer {key}"
 
     def _post(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
         for attempt in range(6):
