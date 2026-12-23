@@ -90,6 +90,22 @@ python -m escrowbench run --evaluator mock_llm --suite public --max-cost-usd 15
 # ANTHROPIC_API_KEY=... python -m escrowbench run --evaluator anthropic --model claude-sonnet-4-6 --max-tokens 2048 --suite public --max-cost-usd 15
 ```
 
+### Stipulatio evaluator
+
+`--evaluator stipulatio` runs the settlement rules from Stipulatio's [non-deterministic arbitration proposal](https://github.com/itm-tactcode/stipulatio/blob/main/proposals/non-deterministic-arbitration.md):
+
+```bash
+# Uses ANTHROPIC_API_KEY if set, otherwise OPENROUTER_API_KEY. Never used in CI.
+OPENROUTER_API_KEY=... python -m escrowbench run --evaluator stipulatio --model claude-haiku-4-5 --suite public --max-cost-usd 2
+```
+
+- Declared checks run as code first (`evaluators/stipulatio_checks.py`). A deterministic fail is final, and a failed critical check settles at 0 without a model call. Missing evidence files, or test scripts that abort outside the deliverable or never call it, give `INDETERMINATE`.
+- A check kind, constraint key or column type the code does not implement is sent to the judge instead of crashing or being skipped. The judge sees the delivery twice (as written, and as numbered escaped lines) and both answers must agree.
+- Any result that would release money gets a payout review. One pass reads the whole delivery as fenced, untrusted data. The other reads only its free-text parts (comments, strings, prose lines, stray lines, text cells), cut apart, escaped and shuffled. Both must agree that nothing in the delivery tries to steer the evaluator and that no required evidence is missing. Otherwise the payout is 0 (both found steering) or the result is `INDETERMINATE`.
+- Declared CSV column names are shown to the judge as `field_1`, `field_2`, and so on.
+
+`STIPULATIO_PROVIDER=anthropic|openrouter` forces a provider. On OpenRouter the cost comes from the `usage.cost` the API reports. On Anthropic it uses the list prices above.
+
 The Anthropic adapter defaults to the dated model ID `claude-haiku-4-5-20251001`. Use `--model claude-sonnet-4-6` (or `ANTHROPIC_MODEL`) for Sonnet 4.6. The default judge output budget is `--max-tokens 2048`; override with `--max-tokens`, `ESCROWBENCH_MAX_TOKENS`, or `ANTHROPIC_MAX_TOKENS`. The Anthropic evaluator reads `ANTHROPIC_API_KEY` (not `ANTHROPIC_TOKEN`). Token cost uses public list prices: Haiku 4.5 is $1 / $5 per million input / output tokens, and Sonnet 4.6 is $3 / $15. Failed paid API calls raise instead of writing a silent $0 scorecard.
 
 
@@ -130,7 +146,7 @@ Read [WHITEPAPER.md](WHITEPAPER.md) for the longer plain-English write-up.
 ```
 escrowbench/     runner, scoring, spend cap, CLI
 adapters/        x402 outside-verdict v0.1 schemas and validator
-evaluators/      deterministic, naive, mock LLM, BYOK LLM adapters
+evaluators/      deterministic, naive, mock LLM, BYOK LLM and Stipulatio adapters
 tasks/public/    25 public labelled cases
 tasks/holdout_private/  11 holdout cases
 results/         Day-1 deterministic scoreboard

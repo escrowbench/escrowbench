@@ -30,7 +30,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "BYOK model id. Anthropic default is claude-haiku-4-5-20251001 "
-            "(override with ANTHROPIC_MODEL). OpenAI-compatible default is gpt-4o-mini."
+            "(override with ANTHROPIC_MODEL). OpenAI-compatible default is gpt-4o-mini. "
+            "Stipulatio defaults to Claude Haiku 4.5 on whichever of ANTHROPIC_API_KEY or "
+            "OPENROUTER_API_KEY is set."
         ),
     )
     run.add_argument(
@@ -99,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
                 os.environ["ANTHROPIC_MODEL"] = args.model
             elif args.evaluator == "openai_compatible":
                 os.environ["OPENAI_MODEL"] = args.model
+            elif args.evaluator == "stipulatio":
+                os.environ["STIPULATIO_MODEL"] = args.model
         if args.max_tokens is not None:
             if args.max_tokens < 1:
                 raise ValueError("--max-tokens must be >= 1")
