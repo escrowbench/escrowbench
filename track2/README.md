@@ -11,6 +11,8 @@ python -m escrowbench track2-score results.json   # {case_id: MediatorResult}
 
 Everything is offline and stdlib-only. No fixture names a vendor endpoint.
 
+Adapters: [Stipulatio](../adapters/stipulatio_track2/README.md) (offline sealed-offer mediator, no API key).
+
 ## A case (`track2/cases/<suite>/<id>.json`, schema `escrowbench.track2.case.v0.1`)
 
 | Field | What it holds |
