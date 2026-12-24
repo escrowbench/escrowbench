@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "id": "schema",
+      "kind": "csv_schema",
+      "required_columns": [
+        "sku",
+        "units",
+        "unit_price_usd",
+        "checksum"
+      ]
+    },
+    {
+      "column_types": {
+        "checksum": "str",
+        "sku": "str",
+        "unit_price_usd": "float",
+        "units": "int"
+      },
+      "id": "rows_types",
+      "kind": "csv_types_ranges",
+      "min_rows": 6
+    },
+    {
+      "id": "values",
+      "kind": "csv_values",
+      "non_null": [
+        "sku",
+        "units",
+        "unit_price_usd",
+        "checksum"
+      ],
+      "ranges": {
+        "unit_price_usd": [
+          0.5,
+          200
+        ],
+        "units": [
+          1,
+          500
+        ]
+      }
+    },
+    {
+      "checksum_column": "checksum",
+      "id": "integrity",
+      "kind": "csv_integrity",
+      "min_unique_keys": 6,
+      "reject_duplicate_rows": true,
+      "unique": true,
+      "unique_key": "sku"
+    }
+  ],
+  "criteria_set": "escrowbench-csv-v0.1",
+  "criticalChecks": [
+    "integrity"
+  ],
+  "job_type": "csv_dataset"
+}

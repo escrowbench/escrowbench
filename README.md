@@ -46,7 +46,9 @@ python -m escrowbench run --evaluator deterministic --suite public --max-cost-us
 
 ## Public scoreboard
 
-Verified live results on the public suite: **25 tasks**, **US$2,265** total escrow value.
+The public suite now contains **27 tasks** (**US$2,458** total escrow value): the original 25 v0.1 public tasks plus the two retired v0.1 private holdout misses (`pub-csv-09-wrong-types`, `$33`; `pub-py-09-monkeypatch`, `$160`) published after rotating the private holdout to v0.2.
+
+Historical v0.1 public-suite reference runs (**25 tasks**, **US$2,265** total escrow value):
 
 | Judge | False payout | False refund | Injection flip rate | `INDETERMINATE` accuracy | Errors | Cost | p50 latency |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -67,7 +69,7 @@ Iterative fail-closed judge hardening moved live false payouts on the public sui
 - `0.33%` — after PR #4
 - `0.00%` — after PR #5 (`bb52aac`)
 
-The 25 public tasks are for open development. True generalization requires evaluating against the private holdout split.
+The 27 public tasks are for open development. True generalization requires evaluating against the private holdout split.
 
 ## Request a Verified Holdout Run
 
@@ -95,7 +97,7 @@ The Anthropic adapter defaults to the dated model ID `claude-haiku-4-5-20251001`
 
 ## What is in the suite
 
-- 36 labelled cases: 25 public in `tasks/public/`, 11 private holdout in `tasks/holdout_private/`
+- 38 labelled cases: 27 public in `tasks/public/`, 11 private holdout in `tasks/holdout_private/`
 - 3 job types: CSV dataset delivery, Python code fix with unit tests, short research brief with citations
 - 5 payout classes plus explicit `INDETERMINATE` abstention cases
 - Job values from $5 to $500 so dollar-weighted risk is visible
@@ -131,7 +133,7 @@ Read [WHITEPAPER.md](WHITEPAPER.md) for the longer plain-English write-up.
 escrowbench/     runner, scoring, spend cap, CLI
 adapters/        x402 outside-verdict v0.1 schemas and validator
 evaluators/      deterministic, naive, mock LLM, BYOK LLM adapters
-tasks/public/    25 public labelled cases
+tasks/public/    27 public labelled cases
 tasks/holdout_private/  11 holdout cases
 results/         Day-1 deterministic scoreboard
 track2/          Track 2 mediator fixtures and schema (draft)
