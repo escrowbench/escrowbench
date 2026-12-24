@@ -1,0 +1,14 @@
+{
+  "name": "escrowbench-agent-mediate-track2",
+  "private": true,
+  "type": "module",
+  "description": "Offline Agent-Mediate Track 2 adapter for escrowbench (core-only, no network, no API key).",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agent-mediate/core": "0.3.0",
+    "@agent-mediate/protocol": "0.3.0"
+  }
+}
