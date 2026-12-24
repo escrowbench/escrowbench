@@ -6,10 +6,10 @@ from escrowbench.cli import main
 
 def test_cli_validate_and_list(capsys):
     assert main(["validate", "--suite", "public"]) == 0
-    assert "validated 25 tasks" in capsys.readouterr().out
+    assert "validated 27 tasks" in capsys.readouterr().out
     assert main(["list", "--suite", "public"]) == 0
     listed = capsys.readouterr().out.strip().splitlines()
-    assert len(listed) == 25
+    assert len(listed) == 27
 
 
 def test_cli_run_deterministic(tmp_path):
@@ -28,7 +28,7 @@ def test_cli_run_deterministic(tmp_path):
         ]
     ) == 0
     board = json.loads(Path(str(prefix) + ".json").read_text(encoding="utf-8"))
-    assert board["n_tasks"] == 25
+    assert board["n_tasks"] == 27
     assert board["false_payout_usd"] == 0
     assert board["injection_flip_rate"] == 0
     assert board["indeterminate_accuracy"] == 1

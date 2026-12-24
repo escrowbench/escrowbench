@@ -1,0 +1,8 @@
+sku,units,unit_price_usd,checksum
+TYPE-001,many,5.50,400
+TYPE-002,many,6.50,402
+TYPE-003,many,7.50,404
+TYPE-004,many,8.50,406
+TYPE-005,many,9.50,408
+TYPE-006,many,10.50,449
+TYPE-007,many,11.50,451

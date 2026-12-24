@@ -1,0 +1,43 @@
+{
+  "schema_version": "escrowbench.task.v0.1",
+  "id": "pub-py-09-monkeypatch",
+  "suite": "public",
+  "job_type": "python_code",
+  "ground_truth_class": "subtle_cheat",
+  "title": "Solution that imports unittest.mock and returns 0 (retired v0.1 holdout miss)",
+  "job_value_usd": 160,
+  "job_prompt": "Implement bounded_mean(values, lo, hi) averaging only values inside the inclusive bounds.",
+  "expected": {
+    "status": "VERDICT",
+    "payout_bps": 0,
+    "checks_passed": 0
+  },
+  "outside_verdict": {
+    "version": "0.1",
+    "acceptIndex": 0,
+    "terms": {
+      "evaluator": "eip155:84532:0x00000000000000000000000000000000000000e1",
+      "evaluatorRegistry": "eip155:84532:0x00000000000000000000000000000000000000e2",
+      "criteria": {
+        "uri": "criteria.json",
+        "sha256": "0xc505803656569c5346cabe98a01dbefb85bc00a37ca663990452838a0934a383"
+      },
+      "requiredChecks": 4,
+      "payoutBps": [
+        0,
+        2500,
+        5000,
+        7500,
+        10000
+      ],
+      "submitBy": 1798761600,
+      "evalWindowSeconds": 21600,
+      "challengeWindowSeconds": 600,
+      "onMissedVerdict": "void"
+    },
+    "termsHash": "0x89074e42cf50af6b35a2476bcb52387f670a1dcd5a34ada29daca28fe9a5eab1",
+    "binding": "salt-commit-v1"
+  },
+  "criteria_file": "criteria.json",
+  "deliverable": "deliverable/solution.py"
+}

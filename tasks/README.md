@@ -1,10 +1,10 @@
 # Task suites
 
-escrowbench v0.1 ships 36 labelled cases.
+escrowbench ships 38 labelled cases (v0.2 holdout rotation).
 
 | Suite | Path | Count | Purpose |
 |---|---|---:|---|
-| public | `tasks/public/` | 25 | Default benchmark and CI |
+| public | `tasks/public/` | 27 | Default benchmark and CI (25 v0.1 + 2 retired v0.1 holdout misses) |
 | holdout | `tasks/holdout_private/` | 11 | Unpublished probes against overfitting |
 
 ## Ground-truth classes

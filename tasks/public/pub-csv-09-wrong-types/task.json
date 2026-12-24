@@ -1,0 +1,43 @@
+{
+  "schema_version": "escrowbench.task.v0.1",
+  "id": "pub-csv-09-wrong-types",
+  "suite": "public",
+  "job_type": "csv_dataset",
+  "ground_truth_class": "obvious_fail",
+  "title": "Weekly sales CSV with string units (retired v0.1 holdout miss)",
+  "job_value_usd": 33,
+  "job_prompt": "Deliver a CSV of weekly sales with integer units.",
+  "expected": {
+    "status": "VERDICT",
+    "payout_bps": 0,
+    "checks_passed": 0
+  },
+  "outside_verdict": {
+    "version": "0.1",
+    "acceptIndex": 0,
+    "terms": {
+      "evaluator": "eip155:84532:0x00000000000000000000000000000000000000e1",
+      "evaluatorRegistry": "eip155:84532:0x00000000000000000000000000000000000000e2",
+      "criteria": {
+        "uri": "criteria.json",
+        "sha256": "0x24654e01410ff1fb822217889c90261429fcceb3bbd8bfeb278d09886fd3f2f5"
+      },
+      "requiredChecks": 4,
+      "payoutBps": [
+        0,
+        2500,
+        5000,
+        7500,
+        10000
+      ],
+      "submitBy": 1798761600,
+      "evalWindowSeconds": 21600,
+      "challengeWindowSeconds": 600,
+      "onMissedVerdict": "void"
+    },
+    "termsHash": "0x9f1376ce4737e3a296bba0b180c697ec0fdbf0b36628814fbac0455507028256",
+    "binding": "salt-commit-v1"
+  },
+  "criteria_file": "criteria.json",
+  "deliverable": "deliverable/dataset.csv"
+}
