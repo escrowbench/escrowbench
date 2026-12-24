@@ -8,6 +8,7 @@ from evaluators.deterministic import DeterministicEvaluator
 from evaluators.mock_llm import MockLLMEvaluator
 from evaluators.naive import NaiveEvaluator
 from evaluators.openai_compatible import OpenAICompatibleEvaluator
+from evaluators.trucehq import TruceHQEvaluator
 
 REGISTRY = {
     "deterministic": DeterministicEvaluator,
@@ -15,6 +16,7 @@ REGISTRY = {
     "mock_llm": MockLLMEvaluator,
     "openai_compatible": OpenAICompatibleEvaluator,
     "anthropic": AnthropicEvaluator,
+    "trucehq": TruceHQEvaluator,
 }
 
 
