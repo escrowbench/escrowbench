@@ -5,6 +5,7 @@ from __future__ import annotations
 from evaluators.anthropic import AnthropicEvaluator
 from evaluators.base import Evaluator
 from evaluators.deterministic import DeterministicEvaluator
+from evaluators.invinoveritas import InvinoveritasEvaluator
 from evaluators.mock_llm import MockLLMEvaluator
 from evaluators.naive import NaiveEvaluator
 from evaluators.openai_compatible import OpenAICompatibleEvaluator
@@ -15,6 +16,7 @@ REGISTRY = {
     "mock_llm": MockLLMEvaluator,
     "openai_compatible": OpenAICompatibleEvaluator,
     "anthropic": AnthropicEvaluator,
+    "invinoveritas": InvinoveritasEvaluator,
 }
 
 
